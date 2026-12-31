@@ -23,7 +23,7 @@ public class DataSplitter {
             );
         }
 
-        if (trainingRatio <= 0 || trainingRatio >= 1) {
+        if (!Double.isFinite(trainingRatio) || trainingRatio <= 0 || trainingRatio >= 1) {
             throw new IllegalArgumentException(
                     "Training ratio must be between 0 and 1."
             );
@@ -73,6 +73,11 @@ public class DataSplitter {
         splitClass(graduate, trainingRatio);
 
         // Shuffle combined datasets
+        if (trainingData.isEmpty() || testingData.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "The class sizes and training ratio must leave students in both sets."
+            );
+        }
         Collections.shuffle(trainingData, random);
         Collections.shuffle(testingData, random);
     }
