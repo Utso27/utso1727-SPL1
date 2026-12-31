@@ -283,25 +283,29 @@ public class LogisticRegression {
     // PREDICT CLASS
     // =====================================================
 
+
     public int predict(double[] features) {
+        return mostLikelyClass(predictProba(features));
+    }
 
-        double[] probabilities = predictProba(features);
-
-        int predictedClass = 0;
-
-        double highestProbability = probabilities[0];
-
-        for (int k = 1; k < classCount; k++) {
-
-            if (probabilities[k] > highestProbability) {
-
-                highestProbability = probabilities[k];
-
-                predictedClass = k;
-            }
+    public static int mostLikelyClass(double[] probabilities) {
+        if (probabilities == null || probabilities.length == 0) {
+            throw new IllegalArgumentException("Missing probabilities.");
         }
-
-        return predictedClass;
+        int best = 0;
+        double sum = 0;
+        for (int k = 0; k < probabilities.length; k++) {
+            double p = probabilities[k];
+            if (!Double.isFinite(p) || p < 0 || p > 1) {
+                throw new IllegalArgumentException("Invalid probability at index " + k);
+            }
+            if (p > probabilities[best]) best = k;
+            sum += p;
+        }
+        if (Math.abs(sum - 1.0) > 1e-9) {
+            throw new IllegalArgumentException("Probabilities must sum to one.");
+        }
+        return best;
     }
 
     // =====================================================
