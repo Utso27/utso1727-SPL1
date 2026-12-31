@@ -1,6 +1,7 @@
 package preprocessing;
 
 import model.Student;
+import model.Semester1Input;
 
 import java.util.ArrayList;
 
@@ -16,30 +17,7 @@ public class FeatureSelector {
 
     public double[] selectFeatures(Student student) {
 
-        double[] features = new double[FEATURE_COUNT];
-
-        // Academic Background
-        features[0] = student.getApplicationOrder();
-        features[1] = student.getCourse();
-        features[2] = student.getDaytimeEveningAttendance();
-        features[3] = student.getPreviousQualificationGrade();
-        features[4] = student.getAdmissionGrade();
-
-        // Financial and Personal Information
-        features[5] = student.getDebtor();
-        features[6] = student.getTuitionFeesUpToDate();
-        features[7] = student.getScholarshipHolder();
-        features[8] = student.getAgeAtEnrollment();
-
-        // First Semester Academic Performance
-        features[9] = student.getCurricularUnits1stSemCredited();
-        features[10] = student.getCurricularUnits1stSemEnrolled();
-        features[11] = student.getCurricularUnits1stSemEvaluations();
-        features[12] = student.getCurricularUnits1stSemApproved();
-        features[13] = student.getCurricularUnits1stSemGrade();
-        features[14] = student.getCurricularUnits1stSemWithoutEvaluations();
-
-        return features;
+        return Semester1Input.fromStudent(student).features();
     }
 
 
