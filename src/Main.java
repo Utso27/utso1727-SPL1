@@ -34,10 +34,18 @@ public class Main {
 
     public static void main(String[] args) {
 
-        String filePath = "data/students.csv";
+        String filePath = args.length == 0 ? "data/students.csv" : args[0];
+        try {
+            run(CSVReader.readStudents(filePath));
+        } catch (java.io.UncheckedIOException | IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
+    }
 
-        ArrayList<Student> students =
-                CSVReader.readStudents(filePath);
+    private static void run(ArrayList<Student> students) {
+
+
 
         DecimalFormat df = new DecimalFormat("0.00");
 
@@ -49,9 +57,9 @@ public class Main {
         // =====================================================
 
         System.out.println();
-        System.out.println("==============================================");
-        System.out.println(" UNIVERSITY STUDENT DROPOUT EARLY WARNING SYSTEM");
-        System.out.println("==============================================");
+        System.out.println("===============================================================");
+        System.out.println(" UNIVERSITY STUDENT DROPOUT PREDICTION AND EARLY WARNING SYSTEM");
+        System.out.println("===============================================================");
 
 
         // =====================================================
