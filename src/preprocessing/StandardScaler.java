@@ -3,9 +3,9 @@ package preprocessing;
 public class StandardScaler {
 
     // Numerical feature indexes after encoding
-    private static final int[] NUMERIC_COLUMNS = {
-            0, 19, 20, 24, 25, 26, 27, 28, 29, 30
-    };
+    // Indices in FeatureSelector, before course (index 1) expands into indicators.
+    private static final int[] RAW_NUMERIC_COLUMNS = {0, 3, 4, 8, 9, 10, 11, 12, 13, 14};
+    private int[] numericColumns;
 
     private double[] means;
     private double[] standardDeviations;
@@ -27,10 +27,13 @@ public class StandardScaler {
         int rows = trainingData.length;
         int columns = trainingData[0].length;
 
-        if (columns != 31) {
-            throw new IllegalArgumentException(
-                    "Expected 31 encoded features, found " + columns
-            );
+        int extraColumns = columns - FeatureSelector.FEATURE_COUNT;
+        if (extraColumns < 0) {
+            throw new IllegalArgumentException("Encoded data must include at least one course.");
+        }
+        numericColumns = RAW_NUMERIC_COLUMNS.clone();
+        for (int i = 0; i < numericColumns.length; i++) {
+            if (numericColumns[i] > 1) numericColumns[i] += extraColumns;
         }
 
         means = new double[columns];
@@ -38,7 +41,7 @@ public class StandardScaler {
 
 
         // Calculate mean for numerical columns
-        for (int column : NUMERIC_COLUMNS) {
+        for (int column : numericColumns) {
 
             double sum = 0;
 
@@ -52,7 +55,7 @@ public class StandardScaler {
 
 
         // Calculate standard deviation
-        for (int column : NUMERIC_COLUMNS) {
+        for (int column : numericColumns) {
 
             double sumSquaredDifference = 0;
 
@@ -115,7 +118,7 @@ public class StandardScaler {
         // Standardize numerical columns only
         for (int i = 0; i < scaled.length; i++) {
 
-            for (int column : NUMERIC_COLUMNS) {
+            for (int column : numericColumns) {
 
                 scaled[i][column] =
                         (scaled[i][column] - means[column])
