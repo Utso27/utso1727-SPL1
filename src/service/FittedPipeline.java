@@ -4,6 +4,9 @@ import ml.LogisticRegression;
 import ml.ModelEvaluator;
 import model.Outcome;
 import model.Student;
+import model.Semester1Input;
+import model.Prediction;
+import java.util.List;
 import preprocessing.Encoder;
 import preprocessing.FeatureSelector;
 import preprocessing.StandardScaler;
@@ -35,8 +38,21 @@ public class FittedPipeline {
         return new ModelEvaluator().calculateConfusionMatrix(model, features, Outcome.encode(testing));
     }
 
+    public List<Integer> supportedCourses() {
+        return List.copyOf(encoder.getCourseCategories());
+    }
+
+    public Prediction predict(Semester1Input input) {
+        if (input == null) throw new IllegalArgumentException("Student input is required.");
+        return new Prediction(probabilities(input.features()));
+    }
+
     public double[] probabilities(Student student) {
-        double[][] oneRow = {selector.selectFeatures(student)};
+        return probabilities(selector.selectFeatures(student));
+    }
+
+    private double[] probabilities(double[] raw) {
+        double[][] oneRow = {raw};
         return model.predictProba(transform(oneRow)[0]);
     }
 }
