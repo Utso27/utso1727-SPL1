@@ -1,5 +1,6 @@
 import data.CSVReader;
 import model.Student;
+import model.Outcome;
 import statistics.Statistics;
 
 import java.text.DecimalFormat;
@@ -12,26 +13,6 @@ import ml.LogisticRegression;
 import ml.ModelEvaluator;
 
 public class Main {
-    private static int encodeTarget(String target) {
-
-        switch (target) {
-
-            case "Dropout":
-                return 0;
-
-            case "Enrolled":
-                return 1;
-
-            case "Graduate":
-                return 2;
-
-            default:
-                throw new IllegalArgumentException(
-                        "Unknown target: " + target
-                );
-        }
-    }
-
     public static void main(String[] args) {
 
         String filePath = args.length == 0 ? "data/students.csv" : args[0];
@@ -654,7 +635,7 @@ public class Main {
         for (int i = 0; i < trainingData.size(); i++) {
 
             trainingLabels[i] =
-                    encodeTarget(trainingData.get(i).getTarget());
+                    Outcome.fromLabel(trainingData.get(i).getTarget()).code;
         }
 
         System.out.println(
@@ -699,11 +680,7 @@ public class Main {
         int predictedClass =
                 model.predict(scaledTesting[0]);
 
-        String[] classNames = {
-                "Dropout",
-                "Enrolled",
-                "Graduate"
-        };
+
 
         System.out.println(
                 "Dropout Probability: "
@@ -722,7 +699,7 @@ public class Main {
 
         System.out.println(
                 "Predicted Outcome: "
-                        + classNames[predictedClass]
+                        + Outcome.fromCode(predictedClass).label
         );
 
 
@@ -764,7 +741,7 @@ public class Main {
         for (int i = 0; i < testingData.size(); i++) {
 
             testingLabels[i] =
-                    encodeTarget(testingData.get(i).getTarget());
+                    Outcome.fromLabel(testingData.get(i).getTarget()).code;
         }
 
         System.out.println(
@@ -848,7 +825,7 @@ public class Main {
 
             System.out.printf(
                     "%-12s",
-                    classNames[i]
+                    Outcome.fromCode(i).label
             );
 
             for (int j = 0; j < 3; j++) {
@@ -1241,11 +1218,11 @@ public class Main {
             System.out.println("----------------------------------------");
 
             System.out.println(
-                    "Actual Outcome    : " + classNames[actualClass]
+                    "Actual Outcome    : " + Outcome.fromCode(actualClass).label
             );
 
             System.out.println(
-                    "Predicted Outcome : " + classNames[samplePredictedClass]
+                    "Predicted Outcome : " + Outcome.fromCode(samplePredictedClass).label
             );
 
 

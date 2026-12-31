@@ -1,6 +1,7 @@
 package preprocessing;
 
 import model.Student;
+import model.Outcome;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,24 +40,10 @@ public class DataSplitter {
 
         for (Student student : students) {
 
-            switch (student.getTarget()) {
-
-                case "Dropout":
-                    dropout.add(student);
-                    break;
-
-                case "Enrolled":
-                    enrolled.add(student);
-                    break;
-
-                case "Graduate":
-                    graduate.add(student);
-                    break;
-
-                default:
-                    throw new IllegalArgumentException(
-                            "Unknown target: " + student.getTarget()
-                    );
+            switch (Outcome.fromLabel(student.getTarget())) {
+                case DROPOUT -> dropout.add(student);
+                case ENROLLED -> enrolled.add(student);
+                case GRADUATE -> graduate.add(student);
             }
         }
 

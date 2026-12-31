@@ -1,6 +1,7 @@
 package data;
 
 import model.Student;
+import model.Outcome;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -96,6 +97,6 @@ public class CSVReader {
                 finiteNumber(data[34].trim()),
                 finiteNumber(data[35].trim()),
 
-                data[36].trim());
+                Outcome.fromLabel(data[36].trim()).label);
     }
 }

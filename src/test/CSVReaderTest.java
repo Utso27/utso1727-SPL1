@@ -30,6 +30,8 @@ public class CSVReaderTest {
             expectFailure(file, "Line 3");
             Files.writeString(file, header + "1;".repeat(6) + "NaN;" + "1;".repeat(29) + "Graduate");
             expectFailure(file, "finite");
+            Files.writeString(file, header + row.replace("Graduate", "Other"));
+            expectFailure(file, "Unknown target");
             Files.writeString(file, header + "\n" + row);
             if (CSVReader.readStudents(file.toString()).size() != 1) {
                 throw new AssertionError("Valid row lost");
